@@ -1,0 +1,26 @@
+{
+  "audience": "Established consultants selling educational webinars",
+  "desiredResult": "More qualified applications from webinars",
+  "toleratedReality": "High engagement without applications",
+  "copingBehavior": "Add more content, urgency, and closing tactics",
+  "defaultExplanation": "Need more convincing",
+  "hiddenCost": "Audience never reaches decision readiness; pipeline stays thin",
+  "preliminaryAlternativeDiagnosis": {
+    "not": "a content or persuasion problem",
+    "but": "a recognition and frame problem"
+  },
+  "hypothesis": "Buyers leave without a new diagnosis of why engagement fails to convert",
+  "tests": {
+    "frequency": true,
+    "recognition": true,
+    "cost": true,
+    "normalization": true,
+    "mechanismRelevance": true
+  },
+  "confidence": "high",
+  "possibleCauses": [
+    "Wrong audience for offer",
+    "Missing recognition of tolerated reality",
+    "Offer presented before new category lands"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "contrast-conversion",
+  "version": "1.0.0",
+  "description": "TypeScript SDK encoding the Contrast Conversion method as Zod schemas, catalogs, and Result-shaped validators/scorers",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "contrast-conversion",
+    "presentation",
+    "sales",
+    "zod"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elijahbowie/ContrastConversionSDK.git"
+  },
+  "bugs": {
+    "url": "https://github.com/elijahbowie/ContrastConversionSDK/issues"
+  },
+  "homepage": "https://github.com/elijahbowie/ContrastConversionSDK#readme"
+}
