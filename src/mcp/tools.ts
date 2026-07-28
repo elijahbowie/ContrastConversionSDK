@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z, ZodError } from "zod";
 import {
   EARLIEST_BREAK_DIAGNOSTIC,
   EARLIEST_BREAK_REPAIR,
@@ -13,7 +13,7 @@ import {
   resolveProjectKey,
   setProjectStep,
 } from "../project/workflow.js";
-import { err, ok, type Result } from "../result.js";
+import { err, ok, zodToIssues, type Result } from "../result.js";
 import {
   BeliefShiftScoresSchema,
   CaseStudySchema,
@@ -414,5 +414,12 @@ export function runTool(name: ToolName, args: unknown): ToolContentResult {
       ]),
     );
   }
-  return resultToToolContent(def.run(args));
+  try {
+    return resultToToolContent(def.run(args));
+  } catch (e) {
+    if (e instanceof ZodError) {
+      return resultToToolContent(err(zodToIssues(e)));
+    }
+    throw e;
+  }
 }

@@ -313,6 +313,18 @@ describe("mcp tools", () => {
     expect(body.ok).toBe(false);
   });
 
+  it("get_step n:15 returns isError SCHEMA without throwing", () => {
+    expect(() => runTool("get_step", { n: 15 })).not.toThrow();
+    const out = runTool("get_step", { n: 15 });
+    expect(out.isError).toBe(true);
+    const payload = JSON.parse(out.content[0]!.text) as {
+      ok: boolean;
+      issues: Array<{ code: string }>;
+    };
+    expect(payload.ok).toBe(false);
+    expect(payload.issues.some((i) => i.code === "SCHEMA")).toBe(true);
+  });
+
   it("does not set isError on success including null earliest-break", () => {
     const out = runTool("diagnose_earliest_break", {
       sequence: "repair",

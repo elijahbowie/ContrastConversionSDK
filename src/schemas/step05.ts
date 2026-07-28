@@ -28,9 +28,7 @@ export const AudienceJourneySchema = z.object({
       notFeel: z.string().default(""),
     })
     .prefault({}),
-  stageAssets: z
-    .record(z.enum(JOURNEY_STAGES), z.string())
-    .optional(),
+  stageAssets: z.partialRecord(z.enum(JOURNEY_STAGES), z.string()).optional(),
 });
 
 export type AudienceJourney = z.infer<typeof AudienceJourneySchema>;

@@ -1,6 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/server";
-import { TOOL_DEFS } from "./tools.js";
-import { resultToToolContent } from "./result-to-content.js";
+import { TOOL_DEFS, runTool } from "./tools.js";
 
 export function registerContrastConversionTools(server: McpServer): void {
   for (const def of TOOL_DEFS) {
@@ -10,7 +9,7 @@ export function registerContrastConversionTools(server: McpServer): void {
         description: def.description,
         inputSchema: def.inputSchema,
       },
-      async (args) => resultToToolContent(def.run(args)),
+      async (args) => runTool(def.name, args),
     );
   }
 }
