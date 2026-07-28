@@ -1,0 +1,16 @@
+export const PRESENTATION_MOVEMENTS = [
+  "Recognition",
+  "Stakes",
+  "Category Transplant",
+  "Scale Collapse",
+  "Response Mismatch",
+  "Outsider's Eye",
+  "Function Extraction",
+  "Hidden Belief and Failed Attempts",
+  "The New Diagnosis",
+  "The Mechanism",
+  "The Method Map",
+  "Proof",
+  "Offer and Fit",
+  "Decision",
+] as const;

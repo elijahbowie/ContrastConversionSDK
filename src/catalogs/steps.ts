@@ -1,0 +1,103 @@
+export const STEPS = [
+  {
+    n: 1,
+    id: "reality",
+    name: "Reality Discovery and Validation",
+    acronym: "TRACE",
+    projectKey: "toleratedReality",
+  },
+  {
+    n: 2,
+    id: "mechanism",
+    name: "Diagnose the Mechanism",
+    acronym: "CAUSE",
+    projectKey: "mechanismDiagnosis",
+  },
+  {
+    n: 3,
+    id: "thesis",
+    name: "Build the Central Frame Thesis",
+    acronym: "SHIFT",
+    projectKey: "centralFrameThesis",
+  },
+  {
+    n: 4,
+    id: "proof",
+    name: "Build the Contrast Proof Chain",
+    acronym: "PROVE",
+    projectKey: "proofChain",
+  },
+  {
+    n: 5,
+    id: "journey",
+    name: "Architect the Audience Journey",
+    acronym: "JOURNEY",
+    projectKey: "audienceJourney",
+  },
+  {
+    n: 6,
+    id: "assets",
+    name: "Create the Core Contrast Assets",
+    acronym: "ASSET",
+    projectKey: "contrastAssets",
+  },
+  {
+    n: 7,
+    id: "skeleton",
+    name: "Build the Presentation Skeleton",
+    acronym: "SPINE",
+    projectKey: "skeleton",
+  },
+  {
+    n: 8,
+    id: "spoken",
+    name: "Write the Spoken Argument",
+    acronym: "SPEAK",
+    projectKey: "spokenArgument",
+  },
+  {
+    n: 9,
+    id: "visuals",
+    name: "Design the Visual Communication System",
+    acronym: "SIGNAL",
+    projectKey: "visualPlan",
+  },
+  {
+    n: 10,
+    id: "offer",
+    name: "Build and Integrate the Offer",
+    acronym: "INSTALL",
+    projectKey: "offer",
+  },
+  {
+    n: 11,
+    id: "validate",
+    name: "Rehearse, Stress-Test, and Validate",
+    acronym: "TESTED",
+    projectKey: "validation",
+  },
+  {
+    n: 12,
+    id: "optimize",
+    name: "Deliver, Measure, and Optimize",
+    acronym: "SIGNALS",
+    projectKey: "optimization",
+  },
+  {
+    n: 13,
+    id: "scale",
+    name: "Systematize, Repurpose, and Scale",
+    acronym: "SCALE",
+    projectKey: "scale",
+  },
+  {
+    n: 14,
+    id: "fulfillment",
+    name: "Build the Fulfillment Feedback Loop",
+    acronym: "RESULTS",
+    projectKey: "fulfillment",
+  },
+] as const;
+
+export type StepMeta = (typeof STEPS)[number];
+export type StepProjectKey = StepMeta["projectKey"];
