@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { CausalChainSchema, ProofAssetSchema } from "./common.js";
 
+const OptionalProofAssetSchema = ProofAssetSchema.nullish().transform(
+  (v) => v ?? undefined,
+);
+
 export const ContrastAssetsSchema = z.object({
   recognitionScene: z.string().default(""),
   exactAudienceLanguage: z
@@ -29,8 +33,8 @@ export const ContrastAssetsSchema = z.object({
   proofAssets: z
     .tuple([
       ProofAssetSchema.default({}),
-      ProofAssetSchema.optional(),
-      ProofAssetSchema.optional(),
+      OptionalProofAssetSchema,
+      OptionalProofAssetSchema,
     ])
     .default([
       {

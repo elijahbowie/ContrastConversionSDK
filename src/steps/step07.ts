@@ -58,7 +58,20 @@ export function validatePresentationSkeleton(
     });
   }
   value.slides.forEach((slide, i) => {
+    checkStringField(`slides[${i}].workingHeadline`, slide.workingHeadline, mode, issues);
     checkStringField(`slides[${i}].oneJob`, slide.oneJob, mode, issues);
+    checkStringField(`slides[${i}].currentBelief`, slide.currentBelief, mode, issues);
+    checkStringField(`slides[${i}].newBelief`, slide.newBelief, mode, issues);
+    checkStringField(`slides[${i}].asset`, slide.asset, mode, issues);
+    checkStringField(`slides[${i}].evidence`, slide.evidence, mode, issues);
+    checkStringField(
+      `slides[${i}].audienceInteraction`,
+      slide.audienceInteraction,
+      mode,
+      issues,
+    );
+    checkStringField(`slides[${i}].transition`, slide.transition, mode, issues);
+    checkStringField(`slides[${i}].estimatedTime`, slide.estimatedTime, mode, issues);
   });
 
   const covered = new Set(value.sectionMap.map((s) => s.section));

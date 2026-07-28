@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createContrastAssets,
   createProject,
   createToleratedReality,
   parseProject,
@@ -54,5 +55,45 @@ describe("project-roundtrip", () => {
     expect(again.ok).toBe(true);
     if (!again.ok) return;
     expect(again.value).toEqual(project);
+  });
+
+  it("default contrastAssets proofAssets optional slots survive serialize→parse", () => {
+    const project = createProject({ name: "AssetsRoundtrip" });
+    project.steps.contrastAssets = createContrastAssets();
+    project.meta.createdAt = "2024-01-01T00:00:00.000Z";
+    project.meta.updatedAt = "2024-01-01T00:00:00.000Z";
+
+    const json = serializeProject(project);
+    expect(json.ok).toBe(true);
+    if (!json.ok) return;
+    const again = parseProject(json.value);
+    expect(again.ok).toBe(true);
+    if (!again.ok) return;
+    expect(again.value.steps.contrastAssets?.proofAssets[0]).toEqual(
+      project.steps.contrastAssets?.proofAssets[0],
+    );
+    expect(again.value.steps.contrastAssets?.proofAssets[1]).toBeUndefined();
+    expect(again.value.steps.contrastAssets?.proofAssets[2]).toBeUndefined();
+  });
+
+  it("parseProject coerces proofAssets null slots to undefined", () => {
+    const project = createProject({ name: "NullSlots" });
+    project.steps.contrastAssets = createContrastAssets();
+    project.meta.createdAt = "2024-01-01T00:00:00.000Z";
+    project.meta.updatedAt = "2024-01-01T00:00:00.000Z";
+    const json = serializeProject(project);
+    expect(json.ok).toBe(true);
+    if (!json.ok) return;
+    // Force the pre-fix failure mode: optional slots as JSON null
+    const parsedRaw = JSON.parse(json.value) as {
+      steps: { contrastAssets: { proofAssets: unknown[] } };
+    };
+    parsedRaw.steps.contrastAssets.proofAssets[1] = null;
+    parsedRaw.steps.contrastAssets.proofAssets[2] = null;
+    const again = parseProject(JSON.stringify(parsedRaw));
+    expect(again.ok).toBe(true);
+    if (!again.ok) return;
+    expect(again.value.steps.contrastAssets?.proofAssets[1]).toBeUndefined();
+    expect(again.value.steps.contrastAssets?.proofAssets[2]).toBeUndefined();
   });
 });

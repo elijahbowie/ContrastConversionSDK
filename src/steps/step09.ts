@@ -46,9 +46,35 @@ export function validateVisualPlan(
       mode,
       issues,
     );
+    checkStringField(`slides[${i}].hears`, slide.hears, mode, issues);
+    checkStringField(`slides[${i}].sees`, slide.sees, mode, issues);
     checkStringField(
       `slides[${i}].mainFocalPoint`,
       slide.mainFocalPoint,
+      mode,
+      issues,
+    );
+    checkStringField(
+      `slides[${i}].supportingDetail`,
+      slide.supportingDetail,
+      mode,
+      issues,
+    );
+    checkStringField(
+      `slides[${i}].revealSequence`,
+      slide.revealSequence,
+      mode,
+      issues,
+    );
+    checkStringField(
+      `slides[${i}].callbackOrMotif`,
+      slide.callbackOrMotif,
+      mode,
+      issues,
+    );
+    checkStringField(
+      `slides[${i}].sourceOrQualification`,
+      slide.sourceOrQualification,
       mode,
       issues,
     );
