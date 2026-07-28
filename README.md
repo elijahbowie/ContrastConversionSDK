@@ -127,6 +127,27 @@ if (json.ok) {
 
 Public helpers return `Result<T>` and never throw for method failures.
 
+## MCP adapter (`contrast-conversion/mcp`)
+
+Requires **Zod 4** (`zod@^4.4.3`) and Node **>=20**. The MCP entry is optional — install the peer when you want tool registration:
+
+```bash
+npm install contrast-conversion @modelcontextprotocol/server zod
+```
+
+```ts
+import { McpServer } from "@modelcontextprotocol/server";
+import { registerContrastConversionTools } from "contrast-conversion/mcp";
+
+const server = new McpServer({ name: "contrast-conversion", version: "1.0.0" });
+registerContrastConversionTools(server);
+// 20 tools: list_steps, get_step, list_catalog, scorers, validators, project helpers
+```
+
+Cloudflare Worker example (Agents `createMcpHandler`): see [`examples/mcp-server`](examples/mcp-server). Point [MCP Inspector](https://github.com/modelcontextprotocol/inspector) at `/mcp`.
+
+**Deferred (no tools yet):** `getPresentationMovements` (use `list_catalog` → `movements`), `classifyOutcomePattern`, `assertCorePresentationReady`, and all step-level `create*` helpers. MCP exposes only `create_project` for construction.
+
 ## Source manuals
 
 Copied into `docs/source/`. Field groups are anchored in `docs/TRACEABILITY.md`.
@@ -151,6 +172,7 @@ Public surface is re-exported from `contrast-conversion` (`src/index.ts`):
 - **Step helpers** — `create*` / `validate*` / `score*` for each method step
 - **System scorers** — offer readiness, belief shift, funnel, economics, ethics, formats, frame bridge, evidence map
 - **Project** — `createProject`, `serializeProject`, `parseProject`, `validateProject` (draft vs strict)
+- **MCP** — `contrast-conversion/mcp` → `registerContrastConversionTools`, `resultToToolContent`, `TOOL_NAMES`
 
 ## License
 

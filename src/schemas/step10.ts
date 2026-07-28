@@ -19,7 +19,7 @@ export const OfferSchema = z.object({
       buildIndependently: z.string().default(""),
       useGuidedImplementation: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   investment: z.string().default(""),
   paymentOptions: z.array(z.string()).default([]),
   genuineUrgencyOrCapacityLimit: z.string().optional(),

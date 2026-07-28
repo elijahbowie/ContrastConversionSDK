@@ -32,7 +32,7 @@ export const ContrastAssetsSchema = z.object({
   solutionLine: z.string().default(""),
   proofAssets: z
     .tuple([
-      ProofAssetSchema.default({}),
+      ProofAssetSchema.prefault({}),
       OptionalProofAssetSchema,
       OptionalProofAssetSchema,
     ])
@@ -56,7 +56,7 @@ export const ContrastAssetsSchema = z.object({
       buildIndependently: z.string().default(""),
       useGuided: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   job: z.string().optional(),
   lengthVariants: z
     .object({

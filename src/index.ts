@@ -167,8 +167,12 @@ export {
   buildFrameToOfferBridge,
   validateCaseStudy,
 } from "./system/frame-bridge.js";
-export { selectPresentationFormat } from "./system/formats.js";
+export {
+  selectPresentationFormat,
+  FormatSelectionInputSchema,
+} from "./system/formats.js";
+export { EconomicComparisonInputSchema } from "./schemas/system.js";
 export { createProject } from "./project/create.js";
 export { serializeProject, parseProject } from "./project/serialize.js";
-export { validateProject } from "./project/validate.js";
+export { validateProject, STEP_VALIDATORS } from "./project/validate.js";
 export type { ProjectValidationValue } from "./project/validate.js";

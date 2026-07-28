@@ -46,7 +46,7 @@ export const VisualPlanSchema = z.object({
       imageRules: z.string().default(""),
       animationRules: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
 });
 
 export type VisualPlan = z.infer<typeof VisualPlanSchema>;

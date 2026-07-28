@@ -10,7 +10,7 @@ export const MechanismDiagnosisSchema = z.object({
       ifExpected: z.string().default(""),
       insteadObserve: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   competingMechanisms: z.array(z.string()).default([]),
   bestSupportedMechanism: z.string().default(""),
   causalChain: CausalChainSchema.default({ stages: [] }),

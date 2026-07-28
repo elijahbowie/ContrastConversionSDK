@@ -35,7 +35,7 @@ export function err<T = never>(issues: Issue[]): Result<T> {
 
 export function zodToIssues(error: ZodError): Issue[] {
   return error.issues.map((issue) => ({
-    path: issue.path.join("."),
+    path: issue.path.map(String).join("."),
     code: "SCHEMA" as const,
     message: issue.message,
     severity: "error" as const,
