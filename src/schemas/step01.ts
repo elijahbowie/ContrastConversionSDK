@@ -13,7 +13,7 @@ export const ToleratedRealitySchema = z.object({
       not: z.string().default(""),
       but: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   hypothesis: z.string().default(""),
   tests: z
     .object({

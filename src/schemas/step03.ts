@@ -17,7 +17,7 @@ export const CentralFrameThesisSchema = z.object({
       centralThesis: z.string().default(""),
       governingLine: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   thesisTests: z
     .object({
       specific: z.boolean().optional(),

@@ -15,7 +15,7 @@ export const OptimizationRecordSchema = z.object({
       proof: z.number().finite().default(0),
       offer: z.number().finite().default(0),
     })
-    .default({}),
+    .prefault({}),
   recognitionEvidence: z.string().default(""),
   mechanismRecall: z.string().default(""),
   categoryAcceptance: z.string().default(""),

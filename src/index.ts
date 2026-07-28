@@ -6,6 +6,7 @@ export type {
   Result,
   ValidateOptions,
 } from "./result.js";
+export { ok, err } from "./result.js";
 
 // Catalogs
 export { STEPS } from "./catalogs/steps.js";
@@ -167,8 +168,20 @@ export {
   buildFrameToOfferBridge,
   validateCaseStudy,
 } from "./system/frame-bridge.js";
-export { selectPresentationFormat } from "./system/formats.js";
+export {
+  selectPresentationFormat,
+  FormatSelectionInputSchema,
+} from "./system/formats.js";
+export { EconomicComparisonInputSchema } from "./schemas/system.js";
 export { createProject } from "./project/create.js";
 export { serializeProject, parseProject } from "./project/serialize.js";
-export { validateProject } from "./project/validate.js";
+export { validateProject, STEP_VALIDATORS } from "./project/validate.js";
 export type { ProjectValidationValue } from "./project/validate.js";
+export { STEP_CREATORS } from "./project/creators.js";
+export {
+  resolveProjectKey,
+  setProjectStep,
+  getProjectProgress,
+  validateProjectStep,
+} from "./project/workflow.js";
+export type { Progress, ProjectStepKey } from "./project/workflow.js";

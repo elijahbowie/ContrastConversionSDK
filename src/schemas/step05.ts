@@ -11,7 +11,7 @@ export const AudienceJourneySchema = z.object({
       cause: z.string().default(""),
       effect: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   newCategory: z.string().default(""),
   proofRequired: z.string().default(""),
   preOfferBelief: z.string().default(""),
@@ -27,10 +27,8 @@ export const AudienceJourneySchema = z.object({
       shouldFeel: z.string().default(""),
       notFeel: z.string().default(""),
     })
-    .default({}),
-  stageAssets: z
-    .record(z.enum(JOURNEY_STAGES), z.string())
-    .optional(),
+    .prefault({}),
+  stageAssets: z.partialRecord(z.enum(JOURNEY_STAGES), z.string()).optional(),
 });
 
 export type AudienceJourney = z.infer<typeof AudienceJourneySchema>;

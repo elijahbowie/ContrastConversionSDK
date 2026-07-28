@@ -41,7 +41,7 @@ export type ProjectValidationValue = {
   };
 };
 
-const STEP_VALIDATORS: {
+export const STEP_VALIDATORS: {
   [K in keyof PresentationProject["steps"]]-?: (
     doc: unknown,
     opts?: ValidateOptions,

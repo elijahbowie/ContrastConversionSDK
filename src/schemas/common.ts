@@ -84,7 +84,7 @@ export const FrameToOfferBridgeSchema = z.object({
       cannotResolve: z.string().default(""),
       because: z.string().default(""),
     })
-    .default({}),
+    .prefault({}),
   functionalReframe: z.string().default(""),
   solutionMust: z.string().default(""),
   methodDesignedAround: z.string().default(""),

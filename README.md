@@ -127,6 +127,29 @@ if (json.ok) {
 
 Public helpers return `Result<T>` and never throw for method failures.
 
+## MCP adapter (`contrast-conversion/mcp`)
+
+Requires **Zod 4** (`zod@^4.4.3`) and Node **>=20**. The MCP entry is optional — install the peer when you want tool registration:
+
+```bash
+npm install contrast-conversion @modelcontextprotocol/server zod
+```
+
+```ts
+import { McpServer } from "@modelcontextprotocol/server";
+import { registerContrastConversionTools } from "contrast-conversion/mcp";
+
+const server = new McpServer({ name: "contrast-conversion", version: "1.1.0" });
+registerContrastConversionTools(server);
+// 25 tools: catalogs, scorers, validators, project helpers, create_step, progress
+```
+
+Cloudflare Worker example (Agents `createMcpHandler`): see [`examples/mcp-server`](examples/mcp-server). Point [MCP Inspector](https://github.com/modelcontextprotocol/inspector) at `/mcp`.
+
+**Also available via MCP:** `assert_core_presentation_ready`, `classify_outcome_pattern`, `create_step` (draft Result, no project mutation), `set_project_step`, `get_project_progress`.
+
+**Still deferred (no dedicated tool):** `getPresentationMovements` — use `list_catalog` → `movements`.
+
 ## Source manuals
 
 Copied into `docs/source/`. Field groups are anchored in `docs/TRACEABILITY.md`.
@@ -140,6 +163,7 @@ Copied into `docs/source/`. Field groups are anchored in `docs/TRACEABILITY.md`.
 | `npm test` | Run Vitest suite |
 | `npm run test:watch` | Vitest watch mode |
 | `npm run typecheck` | Typecheck without emit |
+| `npx tsx examples/node-workflow.ts` | Project workflow demo (no local `tsx` dep) |
 
 ## API overview
 
@@ -150,7 +174,8 @@ Public surface is re-exported from `contrast-conversion` (`src/index.ts`):
 - **Zod schemas + types** — Builder steps 1–14 and System commercial rubrics
 - **Step helpers** — `create*` / `validate*` / `score*` for each method step
 - **System scorers** — offer readiness, belief shift, funnel, economics, ethics, formats, frame bridge, evidence map
-- **Project** — `createProject`, `serializeProject`, `parseProject`, `validateProject` (draft vs strict)
+- **Project** — `createProject`, `serializeProject`, `parseProject`, `validateProject`, `STEP_CREATORS`, `setProjectStep`, `getProjectProgress`, `validateProjectStep`
+- **MCP** — `contrast-conversion/mcp` → `registerContrastConversionTools`, `resultToToolContent`, `TOOL_NAMES` (25)
 
 ## License
 

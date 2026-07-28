@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  createAudienceJourney,
   createContrastAssets,
   createProject,
   createToleratedReality,
+  getProjectProgress,
   parseProject,
   serializeProject,
 } from "../src/index.js";
@@ -95,5 +97,43 @@ describe("project-roundtrip", () => {
     if (!again.ok) return;
     expect(again.value.steps.contrastAssets?.proofAssets[1]).toBeUndefined();
     expect(again.value.steps.contrastAssets?.proofAssets[2]).toBeUndefined();
+  });
+
+  it("partial stageAssets survives serialize→parse and draft progress", () => {
+    const project = createProject({ name: "PartialStageAssets" });
+    project.steps.audienceJourney = createAudienceJourney({
+      startingBelief: "I need more content",
+      recognitionMoment: "Engagement without applications",
+      coreContradiction: "More content does not create readiness",
+      oldBeliefToWeaken: "Volume wins",
+      mechanismUnderstanding: {
+        cause: "Missing recognition",
+        effect: "No decision",
+      },
+      newCategory: "Contrast diagnosis",
+      proofRequired: "Case evidence",
+      preOfferBelief: "Recognition before persuasion",
+      decisionContrast: ["stay", "wait", "act"],
+      finalEmotionalState: { shouldFeel: "clear", notFeel: "confused" },
+      stageAssets: { join_reality: "asset-1" },
+    });
+    project.meta.createdAt = "2024-01-01T00:00:00.000Z";
+    project.meta.updatedAt = "2024-01-01T00:00:00.000Z";
+
+    const json = serializeProject(project);
+    expect(json.ok).toBe(true);
+    if (!json.ok) return;
+    const again = parseProject(json.value);
+    expect(again.ok).toBe(true);
+    if (!again.ok) return;
+
+    const progress = getProjectProgress(again.value, { mode: "draft" });
+    expect(progress.ok).toBe(true);
+    if (!progress.ok) return;
+    const journey = progress.value.steps.find(
+      (s) => s.projectKey === "audienceJourney",
+    );
+    expect(journey?.present).toBe(true);
+    expect(journey?.validation?.ok).toBe(true);
   });
 });

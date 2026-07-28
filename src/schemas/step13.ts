@@ -12,7 +12,7 @@ export const ScaleBriefSchema = z.object({
     .default(["", "", ""]),
   coreModules: z.array(z.string()).default([]),
   formatsToCreate: z.array(z.string()).default([]),
-  purposeOfEachFormat: z.record(z.string()).default({}),
+  purposeOfEachFormat: z.record(z.string(), z.string()).prefault({}),
   approvedAdaptations: z.string().default(""),
   elementsThatMustNotChange: z.array(z.string()).default([]),
   facilitationStandards: z.string().default(""),

@@ -8,7 +8,7 @@ import { type Result } from "../result.js";
 import { z } from "zod";
 import { zodToIssues } from "../result.js";
 
-const FormatSelectionInputSchema = z.object({
+export const FormatSelectionInputSchema = z.object({
   beliefChangeRequired: z.enum(["low", "moderate", "high"]),
   trustRequired: z.enum(["low", "moderate", "high"]),
   implementationBeforeSale: z.boolean(),
