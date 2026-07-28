@@ -1,6 +1,6 @@
 {
   "name": "contrast-conversion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "TypeScript SDK encoding the Contrast Conversion method as Zod schemas, catalogs, and Result-shaped validators/scorers",
   "type": "module",
   "main": "./dist/index.js",
@@ -17,13 +17,16 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "docs/TRACEABILITY.md"
   ],
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "contrast-conversion",

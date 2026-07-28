@@ -4,9 +4,15 @@ import {
   EARLIEST_BREAK_REPAIR,
 } from "../catalogs/earliest-break.js";
 import { STEPS } from "../catalogs/steps.js";
+import { STEP_CREATORS } from "../project/creators.js";
 import { createProject } from "../project/create.js";
 import { parseProject, serializeProject } from "../project/serialize.js";
 import { STEP_VALIDATORS, validateProject } from "../project/validate.js";
+import {
+  getProjectProgress,
+  resolveProjectKey,
+  setProjectStep,
+} from "../project/workflow.js";
 import { err, ok, type Result } from "../result.js";
 import {
   BeliefShiftScoresSchema,
@@ -16,11 +22,14 @@ import {
   OfferReadinessScoresSchema,
 } from "../schemas/common.js";
 import { PresentationProjectSchema } from "../schemas/project.js";
+import { ToleratedRealitySchema } from "../schemas/step01.js";
 import { MechanismDiagnosisSchema } from "../schemas/step02.js";
 import { CentralFrameThesisSchema } from "../schemas/step03.js";
 import { EconomicComparisonInputSchema } from "../schemas/system.js";
+import { assertCorePresentationReady } from "../steps/step01.js";
 import { scoreBeliefShift } from "../steps/step11.js";
 import { diagnoseEarliestBreak } from "../steps/step12.js";
+import { classifyOutcomePattern } from "../steps/step14.js";
 import { scoreMechanism } from "../steps/step02.js";
 import { scoreThesis } from "../steps/step03.js";
 import { evaluateEconomicComparison } from "../system/economics.js";
@@ -63,6 +72,11 @@ export const TOOL_NAMES = [
   "parse_project",
   "serialize_project",
   "create_project",
+  "assert_core_presentation_ready",
+  "classify_outcome_pattern",
+  "create_step",
+  "set_project_step",
+  "get_project_progress",
 ] as const;
 
 export type ToolName = (typeof TOOL_NAMES)[number];
@@ -109,6 +123,26 @@ const SerializeProjectInput = z.object({
   project: PresentationProjectSchema,
 });
 const CreateProjectInput = z.object({ name: z.string().min(1) });
+const AssertCorePresentationReadyInput = ToleratedRealitySchema.extend({
+  mode: z.enum(["strict", "draft"]).optional(),
+});
+const ClassifyOutcomePatternInput = z.object({
+  implementation: z.enum(["high", "low"]),
+  outcome: z.enum(["strong", "weak"]),
+});
+const CreateStepInput = z.object({
+  step: z.number().int().min(1).max(14),
+  partial: z.record(z.string(), z.unknown()).optional(),
+});
+const SetProjectStepInput = z.object({
+  project: PresentationProjectSchema,
+  step: z.number().int().min(1).max(14),
+  doc: z.unknown(),
+});
+const GetProjectProgressInput = z.object({
+  project: PresentationProjectSchema,
+  mode: z.enum(["strict", "draft"]).optional(),
+});
 
 function runGetStep(args: z.infer<typeof GetStepInput>): Result<(typeof STEPS)[number]> {
   const step = STEPS.find((s) => s.n === args.n);
@@ -141,6 +175,19 @@ function runValidateStep(
   }
   const validator = STEP_VALIDATORS[step.projectKey];
   return validator(args.payload, args.mode ? { mode: args.mode } : undefined);
+}
+
+function runCreateStep(
+  args: z.infer<typeof CreateStepInput>,
+): Result<unknown> {
+  const keyResult = resolveProjectKey(args.step);
+  if (!keyResult.ok) return keyResult;
+  const key = keyResult.value;
+  const creator = STEP_CREATORS[key] as (
+    partial?: Record<string, unknown>,
+  ) => unknown;
+  const doc = creator(args.partial);
+  return STEP_VALIDATORS[key](doc, { mode: "draft" });
 }
 
 export type ToolDef = {
@@ -298,6 +345,58 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     description: "Create empty PresentationProject shell with a name.",
     inputSchema: CreateProjectInput,
     run: (args) => createProject(CreateProjectInput.parse(args)),
+  },
+  {
+    name: "assert_core_presentation_ready",
+    description:
+      "Gate Step 1 tolerated reality for core presentation (requires high confidence).",
+    inputSchema: AssertCorePresentationReadyInput,
+    run: (args) => {
+      const parsed = AssertCorePresentationReadyInput.parse(args);
+      const { mode, ...rest } = parsed;
+      return assertCorePresentationReady(
+        rest,
+        mode ? { mode } : undefined,
+      );
+    },
+  },
+  {
+    name: "classify_outcome_pattern",
+    description:
+      "Classify fulfillment outcome pattern from implementation × outcome axes.",
+    inputSchema: ClassifyOutcomePatternInput,
+    run: (args) =>
+      classifyOutcomePattern(ClassifyOutcomePatternInput.parse(args)),
+  },
+  {
+    name: "create_step",
+    description:
+      "Create a step doc via STEP_CREATORS and return full draft validation Result.",
+    inputSchema: CreateStepInput,
+    run: (args) => runCreateStep(CreateStepInput.parse(args)),
+  },
+  {
+    name: "set_project_step",
+    description:
+      "Draft-gate and set one project step; returns updated project with warnings.",
+    inputSchema: SetProjectStepInput,
+    run: (args) => {
+      const parsed = SetProjectStepInput.parse(args);
+      return setProjectStep(parsed.project, parsed.step, parsed.doc);
+    },
+  },
+  {
+    name: "get_project_progress",
+    description:
+      "Report presence and validation for all 14 project steps (default draft).",
+    inputSchema: GetProjectProgressInput,
+    run: (args) => {
+      const parsed = GetProjectProgressInput.parse(args);
+      return getProjectProgress(
+        parsed.project,
+        parsed.mode ? { mode: parsed.mode } : undefined,
+      );
+    },
   },
 ] as const;
 

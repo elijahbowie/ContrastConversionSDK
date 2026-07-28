@@ -5,7 +5,7 @@ import { registerContrastConversionTools } from "contrast-conversion/mcp";
 function createServer() {
   const server = new McpServer({
     name: "contrast-conversion",
-    version: "1.0.0",
+    version: "1.1.0",
   });
   registerContrastConversionTools(server);
   return server;
